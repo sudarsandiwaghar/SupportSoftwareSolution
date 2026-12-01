@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ==========================================================================
+     1. HERO & CENTRED COMPANY IDENTITY
+     ========================================================================== -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-identity">
+      <div class="badge badge-gold">Incepted in 2002 &bull; Chennai, Tamil Nadu</div>
+      
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="{{ company.name }} Official Logo" class="hero-logo-large">
+      
+      <h1 class="hero-title">{{ company.name }}</h1>
+      <div class="hero-domain-line">Custom Software Engineering &bull; Enterprise Systems &bull; Data Services</div>
+      
+      <div class="gold-divider"></div>
+      
+      <p class="hero-lead">
+        Two decades of dedicated software solutions, industrial ERP implementations, and reliable technical consulting tailored to practical operational realities.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#industries" class="btn btn-gold">Explore Industry Solutions &rarr;</a>
+        <a href="#contact" class="btn btn-navy">Connect With Our Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 1: COMPANY PROFILE (Exact Sourced Text)
+     ========================================================================== -->
+<section class="section section-soft" id="profile">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-navy">About The Organization</span>
+      <h2>Company Profile</h2>
+      <div class="gold-divider"></div>
+      <p>Official corporate background and commitment to technology services since 2002.</p>
+    </div>
+
+    <div class="profile-card">
+      <p style="font-size: 1.12rem; font-weight: 500; color: var(--brand-navy); line-height: 1.85;">
+        {{ company.profile.summary }}
+      </p>
+      <div class="gold-divider-left"></div>
+      <p style="font-size: 1.05rem; line-height: 1.8; color: var(--brand-text);">
+        {{ company.profile.history }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 2: WHO WE ARE (Exact Sourced Text)
+     ========================================================================== -->
+<section class="section section-warm" id="who-we-are">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-gold">Core Capabilities</span>
+      <h2>Who We Are</h2>
+      <div class="gold-divider"></div>
+      <p>Design, consulting, and software development focused on original, meaningful communication.</p>
+    </div>
+
+    <div class="grid-3">
+      {% for paragraph in company.who_we_are %}
+      <div class="card" style="border-top: 3px solid var(--brand-gold);">
+        <div style="font-size: 1.8rem; font-weight: 700; color: var(--brand-gold); margin-bottom: 0.75rem;">0{{ loop.index }}</div>
+        <p style="font-size: 0.98rem; line-height: 1.75; color: var(--brand-text);">
+          {{ paragraph }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 3: CUSTOM SOFTWARE DEVELOPMENT & PLANNED SERVICES
+     ========================================================================== -->
+<section class="section section-soft" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-navy">Service Portfolio</span>
+      <h2>Custom Software Development &amp; Planned Services</h2>
+      <div class="gold-divider"></div>
+      <p>Services planned and delivered under the corporate master specification and client engagements.</p>
+    </div>
+
+    <div class="grid-3" style="row-gap: 1.75rem;">
+      {% for srv in company.planned_services %}
+      <div class="service-item-card">
+        <div class="service-category-tag">{{ srv.category }}</div>
+        <h3>{{ srv.title }}</h3>
+        <p>{{ srv.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Software Integration & Automation Sub-section -->
+    <div style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--brand-border);">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="badge badge-gold">Systems Connectivity</span>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--brand-navy);">{{ company.integration_services.title }}</h3>
+        <div class="gold-divider"></div>
+        <p style="font-size: 0.95rem;">{{ company.integration_services.note }}</p>
+      </div>
+
+      <div class="grid-2">
+        {% for item in company.integration_services.service_items %}
+        <div class="integration-card">
+          <h4>{{ item.title }}</h4>
+          <span class="integration-status-tag">{{ item.status }}</span>
+          <p>{{ item.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 4: INDUSTRY AND ERP SOLUTIONS (7 Categories)
+     ========================================================================== -->
+<section class="section section-warm" id="industries">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-gold">Domain Expertise</span>
+      <h2>Industry &amp; ERP Solutions</h2>
+      <div class="gold-divider"></div>
+      <p>Seven focused solution areas structured from our verified client classification archives.</p>
+    </div>
+
+    <div class="grid-3" style="row-gap: 2rem;">
+      {% for ind in industries %}
+      <div class="industry-card">
+        <div class="industry-card-header">
+          <div class="industry-number">{{ ind.number }}</div>
+          <span class="badge badge-navy" style="margin: 0; font-size: 0.7rem;">{{ ind.badge }}</span>
+        </div>
+        <h3>{{ ind.title }}</h3>
+        <p>{{ ind.subtitle }}</p>
+        <div class="industry-card-footer">
+          <span class="industry-badge-tag">{{ ind.badge }}</span>
+          <a href="{{ url_for('industry_detail', slug=ind.slug) }}" class="view-detail-link">
+            Explore Solution &rarr;
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 5: CONTACT US (Verified Registered Address & Draft Form)
+     ========================================================================== -->
+<section class="section section-warm" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-navy">Get In Touch</span>
+      <h2>Contact Us</h2>
+      <div class="gold-divider"></div>
+      <p>Connect with our software engineering and technical consulting team in Chennai.</p>
+    </div>
+
+    <div class="contact-container">
+      <!-- Left: Verified Office Address & Details -->
+      <div class="contact-info-card">
+        <h3 style="margin-bottom: 0.5rem;">Registered Office</h3>
+        <p style="color: var(--brand-text-muted); font-size: 0.92rem;">
+          Support Software Solutions — Incepted 2002 in Chennai, Tamil Nadu.
+        </p>
+
+        <address class="address-block">
+          <strong style="color: var(--brand-navy); font-size: 1.05rem;">{{ company.name }}</strong><br>
+          {{ company.registered_address.street_line1 }}<br>
+          {{ company.registered_address.street_line2 }}<br>
+          {{ company.registered_address.city }} – {{ company.registered_address.postal_code }}<br>
+          {{ company.registered_address.state }}, {{ company.registered_address.country }}
+        </address>
+
+        <!-- Location Map Embed & Verified Direct Map Link -->
+        <div class="location-map-card" style="margin: 1.5rem 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="font-size: 0.9rem; color: var(--brand-navy);">Location Map</strong>
+            <span class="badge badge-gold" style="font-size: 0.7rem; margin: 0;">Villivakkam, Chennai</span>
+          </div>
+          <div class="location-map-frame-box" style="border: 1px solid var(--brand-border); border-radius: 6px; overflow: hidden; background: #e9ecef;">
+            <iframe 
+              src="https://www.openstreetmap.org/export/embed.html?bbox=80.1980%2C13.1000%2C80.2150%2C13.1150&amp;layer=mapnik&amp;marker=13.1075%2C80.2056" 
+              class="location-map-iframe"
+              style="width: 100%; height: 210px; border: 0; display: block;" 
+              loading="lazy"
+              title="Support Software Solutions Office Location Map">
+            </iframe>
+          </div>
+          <div style="margin-top: 0.6rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <span style="font-size: 0.78rem; color: var(--brand-text-muted);">
+              Registered office: SIDCO Nagar, Villivakkam, Chennai – 600047
+            </span>
+            <a href="https://www.openstreetmap.org/search?query=No.+7%2F367%2C+58th+Street%2C+SIDCO+Nagar%2C+Villivakkam%2C+Chennai+-+600047" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="btn btn-outline"
+               style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+              Open in OpenStreetMap &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-detail-row">
+          <strong>Corporate Email:</strong>
+          <div>
+            <span style="font-weight: 600; color: var(--brand-navy); font-size: 0.95rem;">
+              {{ company.contact.email }}
+            </span>
+            <div style="margin-top: 0.25rem;">
+              <span class="badge badge-draft" style="font-size: 0.72rem; padding: 0.15rem 0.5rem;">Awaiting company confirmation</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--brand-text-muted); margin-top: 0.25rem;">
+              Direct mailto link omitted pending official company verification.
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-detail-row">
+          <strong>Telephone:</strong>
+          <div>
+            <span style="color: var(--brand-navy); font-weight: 500;">{{ company.contact.phone }}</span>
+            <div style="font-size: 0.75rem; color: var(--brand-text-muted); margin-top: 0.25rem;">
+              Historical lines pending verification
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-detail-row">
+          <strong>Office Hours:</strong>
+          <div>
+            <span style="color: var(--brand-text-muted);">{{ company.contact.office_hours }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Inquiry Form with Explicit Notice -->
+      <div class="contact-form-card">
+        <h3 style="margin-bottom: 0.5rem;">Inquiry Draft Assistant</h3>
+        
+        <!-- Explicit Communication Notice -->
+        <div class="form-notice-box">
+          <strong>Notice Regarding Online Submission</strong>
+          This form is provided as an interactive draft inquiry assistant. Submissions are not connected to an automated email service. Online messages are not transmitted automatically. Corporate email (<code>{{ company.contact.email }}</code>) and telephone lines are awaiting confirmation.
+        </div>
+
+        <form id="contact-draft-form" onsubmit="handleDraftSubmit(event)">
+          <div class="form-group">
+            <label for="contact-name">Your Full Name *</label>
+            <input type="text" id="contact-name" class="form-control" placeholder="e.g. R. Subramanian" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-org">Organization / Company Name</label>
+            <input type="text" id="contact-org" class="form-control" placeholder="e.g. Manufacturing Enterprise Ltd.">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Your Email Address *</label>
+            <input type="email" id="contact-email" class="form-control" placeholder="e.g. client@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-domain">Industry / Solution Area *</label>
+            <select id="contact-domain" class="form-control" required>
+              <option value="General Technical Inquiry">General Technical Inquiry</option>
+              {% for ind in industries %}
+              <option value="{{ ind.title }}">{{ ind.title }}</option>
+              {% endfor %}
+              <option value="Custom Software Development">Custom Software Development</option>
+              <option value="Tally/SAP Integration">Tally / SAP Integration</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Requirements &amp; Details *</label>
+            <textarea id="contact-message" class="form-control" placeholder="Please outline your software, ERP, or data processing requirements..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%;">
+            Prepare Inquiry Summary &rarr;
+          </button>
+        </form>
+
+        <div id="inquiry-preview-box" style="display: none; margin-top: 1.25rem; padding: 1rem; background: var(--brand-warm-white); border: 1px solid var(--brand-border); border-radius: 6px;">
+          <h4 style="margin-top: 0; color: var(--brand-navy); font-size: 1rem;">Draft Summary Prepared</h4>
+          <p style="font-size: 0.85rem; color: var(--brand-text-muted); margin-bottom: 0.75rem;">
+            Please note: This form does not transmit messages automatically. You may copy your structured inquiry text below:
+          </p>
+          <pre id="draft-text-output" style="background: #ffffff; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.8rem; white-space: pre-wrap; font-family: inherit;"></pre>
+          <p style="font-size: 0.8rem; color: var(--brand-text-muted); margin-top: 0.5rem; margin-bottom: 0;">
+            Please deliver this inquiry to the registered office: <strong>{{ company.registered_address.full_formatted }}</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function handleDraftSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('contact-name').value;
+  const org = document.getElementById('contact-org').value || 'Not specified';
+  const email = document.getElementById('contact-email').value;
+  const domain = document.getElementById('contact-domain').value;
+  const message = document.getElementById('contact-message').value;
+
+  const previewBox = document.getElementById('inquiry-preview-box');
+  const outputPre = document.getElementById('draft-text-output');
+
+  outputPre.textContent = 
+    `TO: Support Software Solutions (Chennai)\n` +
+    `SUBJECT: [Inquiry] ${domain} - ${name}\n` +
+    `CLIENT NAME: ${name}\n` +
+    `ORGANIZATION: ${org}\n` +
+    `REPLY EMAIL: ${email}\n` +
+    `SOLUTION AREA: ${domain}\n\n` +
+    `REQUIREMENTS:\n${message}\n\n` +
+    `---\nInquiry drafted for Support Software Solutions registered office.`;
+
+  previewBox.style.display = 'block';
+  previewBox.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+{% endblock %}

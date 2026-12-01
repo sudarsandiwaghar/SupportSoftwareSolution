@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}{{ industry.title }} — {{ company.name }}{% endblock %}
+
+{% block content %}
+<!-- ==========================================================================
+     1. DOMAIN TITLE & CONCISE INTRODUCTION
+     ========================================================================== -->
+<section class="detail-hero">
+  <div class="container">
+    <a href="{{ url_for('index') }}" class="back-link">
+      &larr; Return to Home
+    </a>
+    
+    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+      <span class="badge badge-gold">{{ industry.badge }}</span>
+      <span class="badge badge-navy">Solution {{ industry.number }} of 07</span>
+    </div>
+
+    <h1 style="font-size: 2.4rem; margin-bottom: 0.75rem; color: var(--brand-navy);">
+      {{ industry.title }}
+    </h1>
+
+    <div class="gold-divider-left"></div>
+
+    <p style="font-size: 1.15rem; color: var(--brand-navy); font-weight: 500; max-width: 860px; line-height: 1.6; margin-bottom: 1rem;">
+      {{ industry.subtitle }}
+    </p>
+
+    <p style="font-size: 1.02rem; color: var(--brand-text); max-width: 900px; line-height: 1.8;">
+      {{ industry.introduction }}
+    </p>
+
+    <div style="margin-top: 1.75rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a href="{{ url_for('index') }}#contact" class="btn btn-gold">
+        Inquire About This Solution &rarr;
+      </a>
+      <a href="#clients-section" class="btn btn-outline">
+        View Reference Clients ({{ industry.clients_count }})
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     2. SERVICES & RELEVANT SOFTWARE SOLUTION DETAILS
+     ========================================================================== -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-navy">Sector Scope</span>
+      <h2>Services &amp; Solution Details</h2>
+      <div class="gold-divider"></div>
+      <p>Specialized systems and operational capabilities engineered for practical workflows within {{ industry.title }}.</p>
+    </div>
+
+    <div class="grid-2" style="gap: 2.5rem; align-items: start;">
+      <!-- Services & Solution Areas -->
+      <div class="feature-panel" style="border-top: 4px solid var(--brand-navy);">
+        <span class="badge badge-navy" style="font-size: 0.7rem; margin-bottom: 0.5rem;">Services Areas</span>
+        <h3>Target Solution Disciplines</h3>
+        <p style="color: var(--brand-text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+          Specialized systems engineered for practical operational requirements in this domain.
+        </p>
+
+        <ul class="panel-list">
+          {% for srv in industry.services_areas %}
+          <li class="panel-list-item">
+            <span class="check-bullet">&#10003;</span>
+            <span>{{ srv }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Technical & Operational Capabilities -->
+      <div class="feature-panel" style="border-top: 4px solid var(--brand-gold);">
+        <span class="badge badge-gold" style="font-size: 0.7rem; margin-bottom: 0.5rem;">Technical Scope</span>
+        <h3>Technical &amp; Operational Capabilities</h3>
+        <p style="color: var(--brand-text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+          Key operational and engineering standards applied across implementations.
+        </p>
+
+        <ul class="panel-list">
+          {% for cap in industry.capabilities %}
+          <li class="panel-list-item">
+            <span class="check-bullet" style="color: var(--brand-gold-hover);">&#9670;</span>
+            <span>{{ cap }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     3. FUNCTIONAL MODULES & PROCESSES (Draft Content with Clear Status)
+     ========================================================================== -->
+<section class="section section-warm">
+  <div class="container">
+    <div class="section-header">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+        <span class="badge badge-gold" style="margin: 0;">Modular Architecture</span>
+        <span class="badge badge-draft" style="margin: 0;">Draft Proposal</span>
+      </div>
+      <h2>Functional Modules &amp; Processes</h2>
+      <div class="gold-divider"></div>
+      <p>
+        Suggested module breakdown structured from client classification archives (draft website content awaiting final company review).
+      </p>
+    </div>
+
+    <div class="grid-3" style="row-gap: 1.5rem;">
+      {% for mod in industry.core_modules %}
+      <div class="card" style="padding: 1.5rem; border-top: 3px solid var(--brand-gold);">
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--brand-navy);">{{ mod.name }}</h4>
+        <p style="font-size: 0.9rem; line-height: 1.6; color: var(--brand-text); margin: 0;">{{ mod.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     4. CLIENT PROJECTS & RELATED COMPANIES (Selected Domain Only)
+     ========================================================================== -->
+<section class="section section-soft" id="clients-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-gold">Historical Engagements</span>
+      <h2>Documented Clients in This Sector ({{ industry.clients_count }})</h2>
+      <div class="gold-divider"></div>
+      <p>
+        Client entities categorized under {{ industry.title }} from supplied company classification records. 
+        Company names and notes are preserved exactly as documented.
+      </p>
+    </div>
+
+    <div style="max-width: 980px; margin: 0 auto;">
+      <div class="portfolio-client-grid">
+        {% for client in industry.clients %}
+        <div class="client-entry" style="background: #ffffff; padding: 1.1rem 1.25rem; border-left: 3px solid var(--brand-gold);">
+          <div class="client-name" style="font-size: 1rem;">{{ client.name }}</div>
+          <div class="client-note" style="font-size: 0.82rem; margin-top: 0.25rem;">{{ client.note }}</div>
+          {% if client.pending_confirmation %}
+          <div style="margin-top: 0.5rem;">
+            <span class="badge badge-draft">Pending Company Confirmation</span>
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     5. CONTACT US BUTTON & RETURN NAVIGATION
+     ========================================================================== -->
+<section class="section section-warm" style="border-top: 1px solid var(--brand-border); text-align: center;">
+  <div class="container" style="max-width: 760px;">
+    <span class="badge badge-gold">Start A Conversation</span>
+    <h2 style="margin-bottom: 0.75rem;">Discuss Your {{ industry.short_title }} Needs</h2>
+    <div class="gold-divider"></div>
+    <p style="color: var(--brand-text); font-size: 1.05rem; line-height: 1.75; margin-bottom: 2rem;">
+      Whether you require custom module development, modernization of legacy operational software, or technical consulting, our Chennai team is ready to assist.
+    </p>
+    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+      <a href="{{ url_for('index') }}#contact" class="btn btn-gold btn-lg">
+        Inquire About This Solution &rarr;
+      </a>
+      <a href="{{ url_for('index') }}" class="btn btn-outline">
+        &larr; Return to Main Landing Page
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
